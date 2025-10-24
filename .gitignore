@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# Carpetas de compilación y ejecutable
+dist/
+build/
+*.spec
+
+# Archivos temporales
+*.log
+*.tmp

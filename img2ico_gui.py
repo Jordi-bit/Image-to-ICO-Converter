@@ -1,7 +1,18 @@
-import os
+import sys, os
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from PIL import Image
+
+
+def resource_path(relative_path):
+    """Obtiene la ruta absoluta del recurso, compatible con PyInstaller"""
+    try:
+        # PyInstaller crea una carpeta temporal donde extrae los archivos
+        base_path = sys._MEIPASS
+    except AttributeError:
+        base_path = os.path.abspath(".")
+
+    return os.path.join(base_path, relative_path)
 
 # ---------- Config ----------
 DEFAULT_SIZES = [256, 128, 64, 48, 32, 16]
@@ -11,7 +22,7 @@ class IconConverterApp(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Image → ICO Converter by Jordi-bit")
-        self.iconbitmap("icono.ico")
+        self.iconbitmap(resource_path("icono.ico"))
         self.resizable(False, False)
         self.configure(padx=12, pady=12)
 
